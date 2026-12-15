@@ -55,3 +55,17 @@ class Date:
         # Build the new date first so a failure cannot corrupt the old one.
         new_date = date(year, month, day)
         self.__date = new_date
+
+  
+    def is_leap_year(self) -> bool:
+        """Return True if the stored year is a leap year."""
+        return calendar.isleap(self.__date.year)
+
+    @staticmethod
+    def is_year_leap(year: int) -> bool:
+        """Return True if the supplied year is a leap year.
+
+        Args:
+            year: The year to check.
+        """
+        return calendar.isleap(year)

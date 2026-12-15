@@ -40,7 +40,7 @@ class TestDateConstructorAndProperties(unittest.TestCase):
             d.day = 1
         with self.assertRaises(AttributeError):
             d.year = 2000
-            
+
 class TestSetDate(unittest.TestCase):
     def test_valid_set_date(self):
         d = Date()
@@ -58,4 +58,13 @@ class TestSetDate(unittest.TestCase):
             d.set_date(13, 1, 2022)
         self.assertEqual((d.month, d.day, d.year), (12, 25, 2021))
 
-   
+  class TestLeapYear(unittest.TestCase):
+    def test_instance_leap_year(self):
+        self.assertTrue(Date(1, 1, 2024).is_leap_year())
+        self.assertFalse(Date(1, 1, 2023).is_leap_year())
+
+    def test_static_leap_year(self):
+        self.assertTrue(Date.is_year_leap(2000))
+        self.assertFalse(Date.is_year_leap(1900))
+        self.assertTrue(Date.is_year_leap(2024))
+        self.assertFalse(Date.is_year_leap(2023))
