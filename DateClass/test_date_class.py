@@ -1,5 +1,6 @@
 import unittest
 from date_class import Date
+from unittest.mock import patch
  
  
 class TestDateConstructorAndProperties(unittest.TestCase):
@@ -106,4 +107,32 @@ class TestFormatting(unittest.TestCase):
  
 if __name__ == "__main__":
     unittest.main()
- 
+
+class TestSubtraction(unittest.TestCase):
+    def test_positive_difference(self):
+        self.assertEqual(Date(4, 18, 2014) - Date(4, 10, 2014), 8)
+
+    def test_negative_difference(self):
+        self.assertEqual(Date(4, 10, 2014) - Date(4, 18, 2014), -8)
+
+    def test_equal_dates(self):
+        self.assertEqual(Date(4, 18, 2014) - Date(4, 18, 2014), 0)
+
+    def test_different_months(self):
+        self.assertEqual(Date(3, 1, 2021) - Date(2, 1, 2021), 28)
+
+    def test_different_years(self):
+        self.assertEqual(Date(1, 1, 2022) - Date(1, 1, 2021), 365)
+
+    def test_range_with_leap_day(self):
+        self.assertEqual(Date(3, 1, 2020) - Date(2, 28, 2020), 2)
+        self.assertEqual(Date(1, 1, 2021) - Date(1, 1, 2020), 366)
+
+    def test_feb_2006_minus_nov_2003(self):
+        self.assertEqual(Date(2, 2, 2006) - Date(11, 10, 2003), 815)
+
+    def test_unsupported_operand_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            Date(4, 18, 2014) - 5
+        with self.assertRaises(TypeError):
+            Date(4, 18, 2014) - "April 10, 2014"

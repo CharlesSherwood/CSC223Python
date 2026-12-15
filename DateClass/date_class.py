@@ -1,6 +1,6 @@
 """A Date class that wraps datetime.date."""
 
-from datetime import date
+from datetime import date, timedelta
 import calendar
 
 
@@ -9,6 +9,11 @@ class Date:
 
     Invalid dates raise ValueError. The month, day, and year are
     available through read-only properties.
+
+    The class also supports subtraction of two Dates (signed day
+    difference), increment() and decrement() to move one day at a time,
+    str() for customized output, and from_input() to build a Date from
+    keyboard input.
     """
 
     def __init__(self, month: int = 1, day: int = 1, year: int = 1900) -> None:
@@ -98,3 +103,20 @@ class Date:
     def to_day_first_string(self) -> str:
         """Return the date as 'DD Month YYYY', e.g. 25 December 2021."""
         return self.__date.strftime("%d %B %Y")
+
+    def __sub__(self, other: object) -> int:
+        """Return the signed number of days from other to this date.
+
+        Args:
+            other: The Date to subtract.
+
+        Returns:
+            Days between the dates; positive if this date is later,
+            negative if earlier, 0 if equal.
+            NotImplemented is returned if other is not a Date, so Python
+            raises TypeError for unsupported operands.
+        """
+        if not isinstance(other, Date):
+            return NotImplemented
+        return (self.__date - other.__date).days
+
