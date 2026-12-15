@@ -168,3 +168,31 @@ class TestIncrement(unittest.TestCase):
         returned_value = test_date.increment()
         self.assertIs(returned_value, test_date)
         self.assertEqual(test_date.day, 19)
+
+class TestDecrement(unittest.TestCase):
+    def check(self, start, expected):
+        d = Date(*start)
+        d.decrement()
+        self.assertEqual((d.month, d.day, d.year), expected)
+
+    def test_normal(self):
+        self.check((4, 18, 2018), (4, 17, 2018))
+
+    def test_may_1_to_april_30(self):
+        self.check((5, 1, 2021), (4, 30, 2021))
+
+    def test_mar_1_to_feb_28_non_leap(self):
+        self.check((3, 1, 2021), (2, 28, 2021))
+
+    def test_mar_1_to_feb_29_leap(self):
+        self.check((3, 1, 2020), (2, 29, 2020))
+
+    def test_jan_1_to_dec_31_previous_year(self):
+        self.check((1, 1, 2022), (12, 31, 2021))
+
+    def test_modifies_and_returns_same_object(self):
+        test_date = Date(4, 18, 2018)
+        returned_value = test_date.decrement()
+        self.assertIs(returned_value, test_date)
+        self.assertEqual(test_date.day, 17)
+

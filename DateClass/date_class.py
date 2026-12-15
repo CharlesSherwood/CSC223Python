@@ -128,3 +128,11 @@ class Date:
         """
         self.__date += timedelta(days=1)
         return self
+
+    def decrement(self) -> "Date":
+        """Move this date back one day and return self.
+
+        Modifies the current object, similar to C++ pre-decrement.
+        """
+        self.__date -= timedelta(days=1)
+        return self
