@@ -196,3 +196,19 @@ class TestDecrement(unittest.TestCase):
         self.assertIs(returned_value, test_date)
         self.assertEqual(test_date.day, 17)
 
+
+class TestStr(unittest.TestCase):
+    def test_standard(self):
+        self.assertEqual(str(Date(4, 18, 2018)), "April 18, 2018")
+
+    def test_single_digit_day(self):
+        # Reuses the Part 1 month-first format, which zero-pads the day.
+        self.assertEqual(str(Date(4, 5, 2018)), "April 05, 2018")
+
+    def test_leap_day(self):
+        self.assertEqual(str(Date(2, 29, 2020)), "February 29, 2020")
+
+    def test_year_boundary(self):
+        self.assertEqual(str(Date(12, 31, 2021)), "December 31, 2021")
+        self.assertEqual(str(Date(1, 1, 2022)), "January 01, 2022")
+
