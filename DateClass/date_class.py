@@ -141,3 +141,21 @@ class Date:
     def __str__(self) -> str:
         """Return the date as 'Month DD, YYYY', e.g. April 18, 2018."""
         return self.to_month_first_string()
+
+
+    @classmethod
+    def from_input(cls) -> "Date":
+        """Prompt for month, day, and year and return a new Date.
+
+        Returns:
+            A new instance of cls built from the entered values.
+
+        Raises:
+            ValueError: If an entry is not an integer or the values do
+                not form a valid date.
+        """
+        month = int(input("Enter month: "))
+        day = int(input("Enter day: "))
+        year = int(input("Enter year: "))
+        return cls(month, day, year)
+

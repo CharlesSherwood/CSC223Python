@@ -212,3 +212,33 @@ class TestStr(unittest.TestCase):
         self.assertEqual(str(Date(12, 31, 2021)), "December 31, 2021")
         self.assertEqual(str(Date(1, 1, 2022)), "January 01, 2022")
 
+
+class TestFromInput(unittest.TestCase):
+    @patch("builtins.input", side_effect=["4", "18", "2018"])
+    def test_valid_input(self, mock_input):
+        result = Date.from_input()
+        self.assertEqual((result.month, result.day, result.year), (4, 18, 2018))
+
+    @patch("builtins.input", side_effect=["abc", "18", "2018"])
+    def test_nonnumeric_input(self, mock_input):
+        with self.assertRaises(ValueError):
+            Date.from_input()
+
+    @patch("builtins.input", side_effect=["13", "18", "2018"])
+    def test_invalid_month(self, mock_input):
+        with self.assertRaises(ValueError):
+            Date.from_input()
+
+    @patch("builtins.input", side_effect=["4", "31", "2018"])
+    def test_invalid_day(self, mock_input):
+        with self.assertRaises(ValueError):
+            Date.from_input()
+
+    @patch("builtins.input", side_effect=["2", "29", "2021"])
+    def test_invalid_leap_day(self, mock_input):
+        with self.assertRaises(ValueError):
+            Date.from_input()
+
+
+if __name__ == "__main__":
+    unittest.main()
