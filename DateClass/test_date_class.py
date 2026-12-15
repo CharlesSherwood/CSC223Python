@@ -1,36 +1,36 @@
 import unittest
-from date_class import Date
 from unittest.mock import patch
- 
- 
+from date_class import Date
+
+
 class TestDateConstructorAndProperties(unittest.TestCase):
     def test_default_constructor(self):
         d = Date()
         self.assertEqual((d.month, d.day, d.year), (1, 1, 1900))
- 
+
     def test_valid_constructor(self):
         d = Date(12, 25, 2021)
         self.assertEqual((d.month, d.day, d.year), (12, 25, 2021))
- 
+
     def test_invalid_month_raises(self):
         with self.assertRaises(ValueError):
             Date(13, 1, 2021)
         with self.assertRaises(ValueError):
             Date(0, 1, 2021)
- 
+
     def test_invalid_day_raises(self):
         with self.assertRaises(ValueError):
             Date(4, 31, 2021)
         with self.assertRaises(ValueError):
             Date(1, 0, 2021)
- 
+
     def test_invalid_leap_day_raises(self):
         with self.assertRaises(ValueError):
             Date(2, 29, 2021)
- 
+
     def test_valid_leap_day(self):
         self.assertEqual(Date(2, 29, 2020).day, 29)
- 
+
     def test_properties_are_read_only(self):
         d = Date(12, 25, 2021)
         with self.assertRaises(AttributeError):
@@ -39,74 +39,71 @@ class TestDateConstructorAndProperties(unittest.TestCase):
             d.day = 1
         with self.assertRaises(AttributeError):
             d.year = 2000
- 
- 
+
+
 class TestSetDate(unittest.TestCase):
     def test_valid_set_date(self):
         d = Date()
         d.set_date(7, 4, 2024)
         self.assertEqual((d.month, d.day, d.year), (7, 4, 2024))
- 
+
     def test_invalid_set_date_raises(self):
         d = Date()
         with self.assertRaises(ValueError):
             d.set_date(2, 30, 2020)
- 
+
     def test_original_unchanged_after_failed_set_date(self):
         d = Date(12, 25, 2021)
         with self.assertRaises(ValueError):
             d.set_date(13, 1, 2022)
         self.assertEqual((d.month, d.day, d.year), (12, 25, 2021))
- 
- 
+
+
 class TestLeapYear(unittest.TestCase):
     def test_instance_leap_year(self):
         self.assertTrue(Date(1, 1, 2024).is_leap_year())
         self.assertFalse(Date(1, 1, 2023).is_leap_year())
- 
+
     def test_static_leap_year(self):
         self.assertTrue(Date.is_year_leap(2000))
         self.assertFalse(Date.is_year_leap(1900))
         self.assertTrue(Date.is_year_leap(2024))
         self.assertFalse(Date.is_year_leap(2023))
- 
- 
+
+
 class TestLastDay(unittest.TestCase):
     def test_instance_last_day(self):
         self.assertEqual(Date(4, 10, 2021).last_day(), 30)
         self.assertEqual(Date(12, 1, 2021).last_day(), 31)
         self.assertEqual(Date(2, 1, 2020).last_day(), 29)
         self.assertEqual(Date(2, 1, 2021).last_day(), 28)
- 
+
     def test_static_last_day_of_month(self):
         self.assertEqual(Date.last_day_of_month(2, 2024), 29)
         self.assertEqual(Date.last_day_of_month(2, 2023), 28)
         self.assertEqual(Date.last_day_of_month(9, 2021), 30)
- 
+
     def test_static_last_day_invalid_month_raises(self):
         with self.assertRaises(ValueError):
             Date.last_day_of_month(13, 2021)
- 
- 
+
+
 class TestFormatting(unittest.TestCase):
     def setUp(self):
         self.d = Date(12, 25, 2021)
- 
+
     def test_numeric_string(self):
         self.assertEqual(self.d.to_numeric_string(), "12/25/2021")
- 
+
     def test_month_first_string(self):
         self.assertEqual(self.d.to_month_first_string(), "December 25, 2021")
- 
+
     def test_day_first_string(self):
         self.assertEqual(self.d.to_day_first_string(), "25 December 2021")
- 
+
     def test_single_digit_values_are_zero_padded(self):
         self.assertEqual(Date(3, 5, 2021).to_numeric_string(), "03/05/2021")
- 
- 
-if __name__ == "__main__":
-    unittest.main()
+
 
 class TestSubtraction(unittest.TestCase):
     def test_positive_difference(self):
@@ -136,6 +133,8 @@ class TestSubtraction(unittest.TestCase):
             Date(4, 18, 2014) - 5
         with self.assertRaises(TypeError):
             Date(4, 18, 2014) - "April 10, 2014"
+
+
 class TestIncrement(unittest.TestCase):
     def check(self, start, expected):
         d = Date(*start)
@@ -168,6 +167,7 @@ class TestIncrement(unittest.TestCase):
         returned_value = test_date.increment()
         self.assertIs(returned_value, test_date)
         self.assertEqual(test_date.day, 19)
+
 
 class TestDecrement(unittest.TestCase):
     def check(self, start, expected):
