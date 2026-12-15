@@ -136,3 +136,35 @@ class TestSubtraction(unittest.TestCase):
             Date(4, 18, 2014) - 5
         with self.assertRaises(TypeError):
             Date(4, 18, 2014) - "April 10, 2014"
+class TestIncrement(unittest.TestCase):
+    def check(self, start, expected):
+        d = Date(*start)
+        d.increment()
+        self.assertEqual((d.month, d.day, d.year), expected)
+
+    def test_normal(self):
+        self.check((4, 18, 2018), (4, 19, 2018))
+
+    def test_april_30_to_may_1(self):
+        self.check((4, 30, 2021), (5, 1, 2021))
+
+    def test_jan_31_to_feb_1(self):
+        self.check((1, 31, 2021), (2, 1, 2021))
+
+    def test_feb_28_to_mar_1_non_leap(self):
+        self.check((2, 28, 2021), (3, 1, 2021))
+
+    def test_feb_28_to_feb_29_leap(self):
+        self.check((2, 28, 2020), (2, 29, 2020))
+
+    def test_feb_29_to_mar_1(self):
+        self.check((2, 29, 2020), (3, 1, 2020))
+
+    def test_dec_31_to_jan_1(self):
+        self.check((12, 31, 2021), (1, 1, 2022))
+
+    def test_modifies_and_returns_same_object(self):
+        test_date = Date(4, 18, 2018)
+        returned_value = test_date.increment()
+        self.assertIs(returned_value, test_date)
+        self.assertEqual(test_date.day, 19)

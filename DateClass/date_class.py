@@ -120,3 +120,11 @@ class Date:
             return NotImplemented
         return (self.__date - other.__date).days
 
+    def increment(self) -> "Date":
+        """Move this date forward one day and return self.
+
+        Modifies the current object, similar to C++ pre-increment.
+        datetime handles month, leap-year, and year boundaries.
+        """
+        self.__date += timedelta(days=1)
+        return self
