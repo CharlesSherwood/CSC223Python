@@ -58,7 +58,7 @@ class TestSetDate(unittest.TestCase):
             d.set_date(13, 1, 2022)
         self.assertEqual((d.month, d.day, d.year), (12, 25, 2021))
 
-  class TestLeapYear(unittest.TestCase):
+class  TestLeapYear(unittest.TestCase):
     def test_instance_leap_year(self):
         self.assertTrue(Date(1, 1, 2024).is_leap_year())
         self.assertFalse(Date(1, 1, 2023).is_leap_year())
@@ -68,3 +68,20 @@ class TestSetDate(unittest.TestCase):
         self.assertFalse(Date.is_year_leap(1900))
         self.assertTrue(Date.is_year_leap(2024))
         self.assertFalse(Date.is_year_leap(2023))
+        
+class TestLastDay(unittest.TestCase):
+    def test_instance_last_day(self):
+        self.assertEqual(Date(4, 10, 2021).last_day(), 30)
+        self.assertEqual(Date(12, 1, 2021).last_day(), 31)
+        self.assertEqual(Date(2, 1, 2020).last_day(), 29)
+        self.assertEqual(Date(2, 1, 2021).last_day(), 28)
+
+    def test_static_last_day_of_month(self):
+        self.assertEqual(Date.last_day_of_month(2, 2024), 29)
+        self.assertEqual(Date.last_day_of_month(2, 2023), 28)
+        self.assertEqual(Date.last_day_of_month(9, 2021), 30)
+
+    def test_static_last_day_invalid_month_raises(self):
+        with self.assertRaises(ValueError):
+            Date.last_day_of_month(13, 2021)
+

@@ -56,7 +56,6 @@ class Date:
         new_date = date(year, month, day)
         self.__date = new_date
 
-  
     def is_leap_year(self) -> bool:
         """Return True if the stored year is a leap year."""
         return calendar.isleap(self.__date.year)
@@ -69,3 +68,21 @@ class Date:
             year: The year to check.
         """
         return calendar.isleap(year)
+
+    def last_day(self) -> int:
+        """Return the last day of the stored month."""
+        return calendar.monthrange(self.__date.year, self.__date.month)[1]
+
+    @staticmethod
+    def last_day_of_month(month: int, year: int) -> int:
+        """Return the last day of the supplied month and year.
+
+        Args:
+            month: Month number, 1-12.
+            year: The year (needed for February).
+
+        Raises:
+            calendar.IllegalMonthError: If month is not in 1-12. This is
+                a subclass of ValueError.
+        """
+        return calendar.monthrange(year, month)[1]
