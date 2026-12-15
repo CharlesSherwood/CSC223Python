@@ -12,4 +12,50 @@ class TestDateConstructorAndProperties(unittest.TestCase):
     def test_valid_constructor(self):
         d = Date(12, 25, 2021)
         self.assertEqual((d.month, d.day, d.year), (12, 25, 2021))
+
+    def test_invalid_month_raises(self):
+        with self.assertRaises(ValueError):
+            Date(13, 1, 2021)
+        with self.assertRaises(ValueError):
+            Date(0, 1, 2021)
+
+    def test_invalid_day_raises(self):
+        with self.assertRaises(ValueError):
+            Date(4, 31, 2021)
+        with self.assertRaises(ValueError):
+            Date(1, 0, 2021)
+
+    def test_invalid_leap_day_raises(self):
+        with self.assertRaises(ValueError):
+            Date(2, 29, 2021)
+
+    def test_valid_leap_day(self):
+        self.assertEqual(Date(2, 29, 2020).day, 29)
+
+    def test_properties_are_read_only(self):
+        d = Date(12, 25, 2021)
+        with self.assertRaises(AttributeError):
+            d.month = 1
+        with self.assertRaises(AttributeError):
+            d.day = 1
+        with self.assertRaises(AttributeError):
+            d.year = 2000
+            
+class TestSetDate(unittest.TestCase):
+    def test_valid_set_date(self):
+        d = Date()
+        d.set_date(7, 4, 2024)
+        self.assertEqual((d.month, d.day, d.year), (7, 4, 2024))
+
+    def test_invalid_set_date_raises(self):
+        d = Date()
+        with self.assertRaises(ValueError):
+            d.set_date(2, 30, 2020)
+
+    def test_original_unchanged_after_failed_set_date(self):
+        d = Date(12, 25, 2021)
+        with self.assertRaises(ValueError):
+            d.set_date(13, 1, 2022)
+        self.assertEqual((d.month, d.day, d.year), (12, 25, 2021))
+
    

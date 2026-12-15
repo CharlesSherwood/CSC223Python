@@ -4,7 +4,6 @@ from datetime import date
 import calendar
 
 
-
 class Date:
     """Represent a validated calendar date using datetime.date.
 
@@ -13,4 +12,46 @@ class Date:
     """
 
     def __init__(self, month: int = 1, day: int = 1, year: int = 1900) -> None:
-         self.__date = date(year, month, day)
+        """Create a Date.
+
+        Args:
+            month: Month number, 1-12.
+            day: Day of the month.
+            year: Four-digit year.
+
+        Raises:
+            ValueError: If the month, day, and year do not form a valid date.
+        """
+        # datetime.date expects year, month, day (not month, day, year).
+        self.__date = date(year, month, day)
+
+    @property
+    def month(self) -> int:
+        """int: The month number (1-12). Read-only."""
+        return self.__date.month
+
+    @property
+    def day(self) -> int:
+        """int: The day of the month. Read-only."""
+        return self.__date.day
+
+    @property
+    def year(self) -> int:
+        """int: The year. Read-only."""
+        return self.__date.year
+
+    def set_date(self, month: int, day: int, year: int) -> None:
+        """Replace the entire stored date.
+
+        Args:
+            month: Month number, 1-12.
+            day: Day of the month.
+            year: Four-digit year.
+
+        Raises:
+            ValueError: If the values do not form a valid date. The
+                previously stored date is left unchanged.
+        """
+        # Build the new date first so a failure cannot corrupt the old one.
+        new_date = date(year, month, day)
+        self.__date = new_date
