@@ -137,11 +137,9 @@ class Date:
         self.__date -= timedelta(days=1)
         return self
 
-
     def __str__(self) -> str:
         """Return the date as 'Month DD, YYYY', e.g. April 18, 2018."""
         return self.to_month_first_string()
-
 
     @classmethod
     def from_input(cls) -> "Date":
@@ -158,4 +156,3 @@ class Date:
         day = int(input("Enter day: "))
         year = int(input("Enter year: "))
         return cls(month, day, year)
-
